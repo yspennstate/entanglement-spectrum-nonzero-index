@@ -9,3 +9,12 @@ Let P be a weakly local projection on ℓ^2(Z^2;C^N) in the sense of Bols, Schen
 Paper: [entanglement-spectrum-nonzero-index.pdf](entanglement-spectrum-nonzero-index.pdf)
 
 DOI: [10.5281/zenodo.25608177](https://doi.org/10.5281/zenodo.25608177)
+
+## Reproducing the figures
+
+Needs Python 3 with numpy and matplotlib.
+
+    python fig_entanglement.py   # writes fig_entanglement.pdf, used by the .tex file
+    python checks.py             # the further numbers for the half-torus illustration
+
+The figure is an illustration on a finite model and is not part of the proofs.
