@@ -1,0 +1,528 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{graphicx}
+\usepackage{array,longtable,enumitem}
+\usepackage[hidelinks,bookmarks=true]{hyperref}
+\usepackage{xurl}
+
+% no bold in title, subsection heads or statement heads
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip14\p@\relax\normalfont\large
+  \uppercasenonmath\@title\@title\end{center}}
+\def\subsection{\@startsection{subsection}{2}%
+  \z@{.5\linespacing\@plus.7\linespacing}{-.5em}{\normalfont\itshape}}
+\makeatother
+
+\newtheoremstyle{plainsc}{\medskipamount}{\medskipamount}{\itshape}{}{\scshape}{.}{.5em}{}
+\theoremstyle{plainsc}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\indtwo}{index_2}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Leb}{Leb}
+\DeclareMathOperator{\Prob}{Prob}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Good}{\mathrm{Good}}
+\newcommand{\HS}{\mathrm{HS}}
+% anchor for a defining passage
+
+\title[Entanglement spectrum in a mobility gap]{Absolutely continuous entanglement spectrum of two-dimensional topological insulators in a mobility gap}
+\author{Yitzchak Shmalo}
+\thanks{E-mail: yitzchak.shmalo@gmail.com.}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 24, 2026}
+
+\pdflinkmargin=0pt
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Let $P$ be a weakly local projection on $\ell^2(\Z^2;\C^N)$ in the sense of Bols, Schenker and Shapiro, for instance the Fermi projection at an energy in a mobility gap. If $P$ has nonzero Chern number, or is odd time reversal invariant with nontrivial $\Z_2$ index, then the compression of $P$ to a half-plane has absolutely continuous spectrum equal to $[0,1]$. This is a corollary of results of Bols--Schenker--Shapiro, Asch--Bourget--Joye and Bols--Cedzich, with one interpolation step of the first paper replaced. As an example we treat a disordered Kane--Mele model with Rashba coupling which has no spectral gap. We also describe what an experiment could look for and what the result does not predict.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}\label{sec:statement}
+
+\leavevmode\phantomsection\label{d:weak}\ignorespaces{}
+Let $H=\ell^2(\Z^2;\C^N)$. For $x$ in $\Z^2$ let $\abs{x}=\max(\abs{x_1},\abs{x_2})$, and let $A_{xy}$ be the $N\times N$ blocks of an operator $A$. Following \cite[Definition 2.2]{BSS}, $A$ is \emph{weakly local} if there is $\nu$ such that for every large $\mu$ there is $C_\mu$ with
+\[
+  \norm{A_{xy}}\le C_\mu\,(1+\abs{x-y})^{-\mu}(1+\abs{x})^{\nu}.
+\]
+
+\leavevmode\phantomsection\label{d:flux}\ignorespaces{}
+Let $L_1$ and $L_2$ be the projections onto $\{x_1\ge0\}$ and $\{x_2\ge0\}$. Let $U$ be multiplication by the phase of $(x_1-1/2)+i(x_2-1/2)$, and $F=PUP+1-P$. For a weakly local projection $P$ the operator $F$ is Fredholm \cite[Lemma A.1]{BSS}; $\Ind F=\dim\ker F-\dim\ker F^*$ is its index. Let $\Theta$ be an antiunitary with $\Theta^2=-1$ which commutes with position. If $\Theta P\Theta^{-1}=P$ then $\Theta F\Theta^{-1}=F^*$, and $\indtwo F=\dim\ker F \bmod 2$ is stable under norm continuous and compact perturbations within this class \cite{AS,SB}.
+
+\begin{theorem}
+\leavevmode\phantomsection\label{d:thm}\ignorespaces{}
+Let $P$ be a weakly local orthogonal projection and $B=L_2PL_2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\Ind F=n$ is not $0$, the absolutely continuous spectrum of $B$ is $[0,1]$, with multiplicity at least $\abs{n}$.
+\item If $\Theta P\Theta^{-1}=P$ and $\indtwo F=1$, the absolutely continuous spectrum of $B$ is $[0,1]$, with multiplicity at least $2$.
+\end{enumerate}
+\end{theorem}
+
+\leavevmode\phantomsection\label{d:gap}\ignorespaces{}
+Here multiplicity at least $m$ means that $B$ has a reducing subspace on which it is unitarily equivalent to multiplication by $t$ on $L^2((0,1);\C^m)$. The \hyperref[d:thm]{Theorem} applies to $P=1_{(-\infty,\mu)}(H)$ when a Hamiltonian $H$ (self-adjoint and local, \cite[Definition 2.4]{BSS}) has a mobility gap $\Delta$ in the sense of \cite[Definition 2.5]{BSS} and $\mu$ lies in $\Delta$, since $1_{(-\infty,\mu)}(H)$ is then weakly local. The spectrum of $B$ is the single particle entanglement spectrum of the half-plane \cite{F,PHB}.
+
+The ingredients are in the literature. \cite[Lemmas 4.7 and 4.8]{BSS} express the bulk index through $B$. \cite[Theorem 2.1]{ABJ} and \cite[Theorem 2.3]{BC} turn a nontrivial index of a unitary with trace class commutator into absolutely continuous spectrum. \cite[Section 6.2]{BSS} apply \cite{ABJ} to the edge unitary of a half-space Hamiltonian. When the blocks of $P$ decay exponentially, uniformly in $x$, more is in print: \cite[Theorem 2.1]{BW} and \cite[Theorem 2.1]{BC}, applied to the gapped Hamiltonian $1-2P$, show that the absolutely continuous spectrum of $B$ is $[0,1]$, and in the integer case \cite[Theorem 1.1]{BY} gives the multiplicity $\abs{n}$ as well. For half-space Hamiltonians in a mobility gap, absolutely continuous edge spectrum is proved in \cite[Theorem 1.1]{BY} in the integer case, under localization and boundary hypotheses. So for exponentially decaying blocks the absolutely continuous spectrum is in print for both classes, and in (b) multiplicity $2$ then follows from Kramers degeneracy, since $\Theta B\Theta^{-1}=B$; what is added here is the weakly local class.
+
+\leavevmode\phantomsection\label{d:dimer}\ignorespaces{}
+Nothing is claimed about the rest of the spectrum of $B$, and dense point spectrum can sit inside $[0,1]$. Take two orbitals $a$, $b$ per site, independent angles $t_x$ uniform on $[0,2\pi]$, and the orthonormal vectors $v_x=\cos t_x\,\delta_{x,a}+\sin t_x\,\delta_{x+e_2,b}$, where $e_2=(0,1)$. The projection on their span has index $0$, and its compression to the half-plane has the eigenvalues $\sin^2t_x$, $x_2=-1$, besides $0$ and $1$. Its direct sum with a projection of nonzero index satisfies (a) and almost surely has point spectrum dense in $[0,1]$.
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\leavevmode\phantomsection\label{d:TW}\ignorespaces{}
+For a unitary $W$ put $T(W)=L_1WL_1+1-L_1$. It is Fredholm when $[L_1,W]$ is compact.
+
+\subsection{From the flux to the half-plane}\label{sec:flux}
+
+Call $\eta:\Z^2\to[0,1]$ a \emph{sector step function} if, for some $\kappa,k_0\ge0$, \phantomsection\label{d:sector}\ignorespaces{}it equals $1$ where $x_2>\kappa\abs{x_1}+k_0$ and $0$ where $x_2<-\kappa\abs{x_1}-k_0$.
+
+Steps 1 to 3 of the proof of \cite[Lemma 4.7]{BSS} use only that $P$ is a weakly local projection. The phase of the flux unitary is concentrated in two cones, opening to the right and to the left, and one obtains
+\begin{equation}\label{eq:flux}
+  \Ind F=\Ind T\bigl(e^{2\pi iP\eta_0P}\bigr),
+\end{equation}
+where $\eta_0$ is a sector step function equal to $1$ above and $0$ below the two cones. The same holds for $\indtwo$ when $\Theta P\Theta^{-1}=P$. Formula (4.11) of \cite{BSS} has $e^{-2\pi iPL_2P}$ on the right; the sign in \eqref{eq:flux} is that of the multiplier in Step 3 of their proof, and the \hyperref[d:thm]{Theorem} does not depend on it.
+
+The proof in \cite{BSS} (Step 4 of Lemma 4.7, the same in the journal and in arXiv v4) then lets the opening of the cones tend to $0$. That family does not converge in norm. Their function $\eta_0$ takes values near $1/2$ far out on the axes of the cones, so for $P=1$ the norm of $L_1(e^{2\pi i\eta_0}-1)L_1$ is $2$ for every opening, while the limit $e^{2\pi iL_2}$ equals $1$. The following two lemmas give a continuous path from $\eta_0$ to $L_2$.
+
+\leavevmode\phantomsection\label{d:cone}\ignorespaces{}
+Fix $\kappa$ and $k_0$, take $K\ge\max(\kappa,k_0)$, and put $D(x)=\max(\abs{x_2}-K\abs{x_1}-K,\,0)$. Note that $D(x)\le D(y)+(K+1)\abs{x-y}$. Let $S$ be the set of operators $T$ for which there is $\nu$ with
+\[
+  \norm{T_{xy}}\le C_\mu\,(1+\abs{x-y})^{-\mu}(1+D(x))^{-\mu}(1+\abs{x})^{\nu}\qquad\text{for every large }\mu.
+\]
+
+\begin{lemma}\label{lem:trace}
+\leavevmode\phantomsection\label{d:lem1}\ignorespaces{}
+Let $A$ be self-adjoint and weakly local with $E=A-A^2$ in $S$. Then $[L_1,e^{2\pi iA}]$ is trace class.
+\end{lemma}
+
+\begin{proof}
+The blocks of $[L_1,A]$ vanish unless $\abs{x_1}\le\abs{x-y}$, so
+\[
+  \norm{[L_1,A]_{xy}}\le C_\mu\,(1+\abs{x-y})^{-\mu}(1+\abs{x_1})^{-\mu}(1+\abs{x})^{\nu}.
+\]
+Combining this with the bound for $E$, and using $(1+\abs{x})\le C\,(1+\abs{x_1})(1+D(x))$, one finds that the sums of the norms of all blocks of $[L_1,A]E$ and of $[L_1,E]$ are finite. Hence both operators are trace class. There is an entire function $g$ with $e^{2\pi it}-1=g(t)(t-t^2)$. Since $A$ commutes with $E$,
+\[
+  [L_1,A^mE]=A^m[L_1,E]+\sum_{k<m}A^k\bigl([L_1,A]E\bigr)A^{m-1-k},
+\]
+so the trace norm of the left side is at most $\norm{A}^m\norm{[L_1,E]}_1+m\norm{A}^{m-1}\norm{[L_1,A]E}_1$. Expanding $g$ in its power series gives that $[L_1,g(A)E]=[L_1,e^{2\pi iA}]$ is trace class.
+\end{proof}
+
+\begin{lemma}\label{lem:sector}
+Let $P$ be a weakly local projection, $\eta$ a sector step function with constants $\kappa$, $k_0$, and $A=P\eta P$. Then $A$ is weakly local and $A-A^2$ is in $S$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{d:X}\ignorespaces{}
+Weakly local operators form an algebra, which gives the first claim. Next,
+\[
+  A-A^2=P\eta(1-\eta)P+X^*X,\qquad X=(1-P)\eta P=[\eta,P]P.
+\]
+In $(P\eta(1-\eta)P)_{yz}=\sum_wP_{yw}\,\eta(w)(1-\eta(w))\,P_{wz}$ only sites $w$ with $\abs{w_2}\le\kappa\abs{w_1}+k_0$ contribute. For them $D(y)\le(K+1)\abs{y-w}$, and the decay of $P_{yw}$ in $\abs{y-w}$ gives decay in $D(y)$. Hence the first term is in $S$. Next,
+\[
+  X_{wy}=\sum_v\bigl(\eta(w)-\eta(v)\bigr)P_{wv}P_{vy}.
+\]
+If $\eta(w)$ and $\eta(v)$ differ then $\abs{w_2}\le\kappa\abs{w_1}+(\kappa+1)\abs{w-v}+k_0$, that is, $D(w)\le(K+1)\abs{w-v}$. Hence $X$ is in $S$. Since $D(y)\le D(w)+(K+1)\abs{y-w}$, also $X^*X$ is in $S$.
+\end{proof}
+
+\begin{proposition}\label{prop:index}
+\leavevmode\phantomsection\label{d:prop1}\ignorespaces{}
+$\Ind F=\Ind T(e^{2\pi iB})$, and if $\Theta P\Theta^{-1}=P$ then $\indtwo F=\indtwo T(e^{2\pi iB})$.
+\end{proposition}
+
+\begin{proof}
+The functions $\eta_s=(1-s)\eta_0+sL_2$, $0\le s\le1$, are sector step functions with common constants. By Lemmas~\ref{lem:trace} and~\ref{lem:sector} the operators $T(e^{2\pi iP\eta_sP})$ are Fredholm, and they depend continuously on $s$ in norm. If $\Theta$ commutes with $P$ then $\Theta\, T(e^{2\pi iP\eta_sP})\,\Theta^{-1}$ is the adjoint of $T(e^{2\pi iP\eta_sP})$. So the index, or $\indtwo$, is constant in $s$, and by \eqref{eq:flux} $\Ind F=\Ind T(e^{2\pi iPL_2P})$. The operators $PL_2P$ and $B=L_2PL_2$ are quasi-projections in direction $2$ and differ by an operator confined in that direction, so \cite[Lemma 4.8]{BSS} applies. The path $(1-t)PL_2P+tL_2PL_2$ used there also commutes with $\Theta$, so the same holds for $\indtwo$.
+\end{proof}
+
+\subsection{Spectrum}\label{sec:spectrum}
+
+Let $W=e^{2\pi iB}$. Here $B-B^2=L_2P(1-L_2)PL_2$ is weakly local and confined in direction $2$ \cite[(2.5)]{BSS}, hence in $S$. By Lemma~\ref{lem:trace} \phantomsection\label{d:W}\ignorespaces{}the commutator $[L_1,W]$ is trace class.
+
+\leavevmode\phantomsection\label{d:V}\ignorespaces{}
+(a) By Proposition~\ref{prop:index}, $\Ind T(W)=n$. The operator $W^*L_1W-L_1$ is trace class with index $-n$ in the sense of \cite{ABJ}. By \cite[Theorem 2.1]{ABJ} $W$ differs by a trace class operator from a unitary $V=S+V'$, an orthogonal sum in which $S$ is a bilateral shift of multiplicity $\abs{n}$. By the Kato--Rosenblum theorem, in the form of Birman and Krein for unitaries, the absolutely continuous part of $W$ contains Lebesgue spectrum on the circle with multiplicity $\abs{n}$.
+
+(b) Here $\Theta W\Theta^{-1}=W^*$ and $\Theta L_1\Theta^{-1}=L_1$. The map $\psi\to W^*\psi$ takes $\ker(WL_1W^*-L_1-1)$ onto $\ker T(W)$, so the parity of its dimension is $\indtwo T(W)=1$ by Proposition~\ref{prop:index}. By \cite[Theorem 2.3]{BC} $W$ differs by a trace class operator from a unitary $V=S+V'$ with $S$ a pair of opposite bilateral shifts. Again Kato--Rosenblum applies.
+
+Finally $t\to e^{2\pi it}$ is a diffeomorphism from $(0,1)$ onto the circle without the point $1$, so the conclusion passes from $W$ to $B$. \qed
+
+\section{An example without spectral gap}\label{sec:example}
+
+Gapless disordered Chern insulators with localization at the Fermi energy and unchanged Chern number are constructed in \cite[Theorem 3.1(2), Theorem 2.5 and Section 5]{PRR} for the Haldane--Anderson model, with an independent random variable on each orbital. The example below has odd time reversal symmetry, a potential which does not act on spin, and spin is not conserved.
+
+\subsection{Model}\label{sec:model}
+
+The sites are $q=(x,a)$ with $x$ in $\Z^2$ and a sublattice label $a$ in $\{A,B\}$. Each site carries the spin space $\C^2$, so $N=4$, and $\Pi_q$ is the projection onto it. Set $\abs{q-q'}=\abs{x-x'}$. \phantomsection\label{d:model}\ignorespaces{}Let $H_0$ be a periodic self-adjoint operator of finite range $R$ with $\Theta H_0\Theta^{-1}=H_0$ and $0$ outside its spectrum, and let $\Delta$ be the distance from $0$ to the spectrum. Assume that $H_0$ is the endpoint $H_0(1)$ of a norm continuous family $H_0(s)$, $0\le s\le1$, of such operators of range $R$, where $H_0(0)$ preserves the $z$-component of spin and its spin-up block has Chern number $+1$ or $-1$. A Kane--Mele Hamiltonian in the topological phase with small Rashba coupling is of this kind \cite{KM,H}.
+
+\leavevmode\phantomsection\label{d:pot}\ignorespaces{}
+Let $v_q$ be independent real random variables whose distribution depends only on the sublattice, with bounded density and support $[-1,1]$, such that for some $c$ and $\tau>5$
+\[
+  \Prob(\abs{v_q}>1-r)\le c\,r^{\tau},\qquad 0<r<1.
+\]
+The density proportional to $(1-t^2)^5$ is an example. Let $H_\lambda=H_0+\lambda\sum_qv_q\Pi_q$, $P_\lambda=1_{(-\infty,0)}(H_\lambda)$, and let $F_\lambda$ be formed from $P_\lambda$.
+
+\begin{proposition}\label{prop:example}
+\leavevmode\phantomsection\label{d:prop2}\ignorespaces{}
+There is $\delta_0>0$ such that for every $\lambda$ in $(\Delta,\Delta+\delta_0]$, almost surely:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the interval $[-(\lambda-\Delta),\lambda-\Delta]$ lies in the spectrum of $H_\lambda$, which is pure point there;
+\item $P_\lambda$ is weakly local;
+\item $\indtwo F_\lambda=1$.
+\end{enumerate}
+\end{proposition}
+
+Hence $L_2P_\lambda L_2$ has absolutely continuous spectrum $[0,1]$ with multiplicity at least $2$, although $H_\lambda$ has no gap at the Fermi energy. The decay of $P_\lambda$ is obtained here only with a weight in $x$, so this uses the \hyperref[d:thm]{Theorem} on the weakly local class.
+
+\leavevmode\phantomsection\label{d:E0}\ignorespaces{}
+For the first part of (i): almost surely $v$ is, on arbitrarily large balls, arbitrarily close to any constant $c'$ in $[-1,1]$, so the spectrum of $H_\lambda$ contains $\spec H_0+\lambda c'$. Some $E_0$ in $\spec H_0$ has $\abs{E_0}=\Delta$, and $E_0+[-\lambda,\lambda]$ contains $[-(\lambda-\Delta),\lambda-\Delta]$.
+
+\subsection{Fractional moments}\label{sec:moments}
+
+Since there is one random variable for two spin states, the potential has rank two at each site. The finite volume criterion for this case is the lattice form of the method of \cite{AENSS}; see also \cite{ASFH} for rank one and \cite{ETV} for lattice alloy type potentials. \phantomsection\label{d:G}\ignorespaces{}We give the short argument. For a set $Y$ of sites let $G_Y(q,p;z)$ be the block $\Pi_q(H_Y-z)^{-1}\Pi_p$, where $H_Y$ is the restriction of $H_\lambda$ to $Y$, and write $G$ when $Y$ is everything. Here $z$ is not real.
+
+\begin{lemma}\label{lem:apriori}
+\leavevmode\phantomsection\label{d:lem3}\ignorespaces{}
+For $0<t<1$, all $Y$ and $q,p$ in $Y$, the expectation of $\norm{G_Y(q,p;z)}^t$ over $v_q$ and $v_p$ alone is at most $C_t\lambda^{-t}$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{d:schur}\ignorespaces{}
+Let $\Pi=\Pi_q$, or $\Pi_q+\Pi_p$ if $q$ and $p$ differ. By the Schur complement $\Pi(H_Y-z)^{-1}\Pi=(M+\lambda V)^{-1}$, where $V$ is the potential on these sites, and $M$ does not depend on $v_q,v_p$ and has an imaginary part of constant sign. For such $M$ of size $m$,
+\[
+  \Leb\bigl\{w\text{ real}:\norm{(M+w)^{-1}}>u\bigr\}\le c_m/u
+\]
+\cite[Lemma 3.1]{AENSS}. For one site this bounds the probability that the norm exceeds $u$ by $C/(\lambda u)$. For two sites put $v_q=a+b$, $v_p=a-b$. Then $V=a+b\,\mathrm{diag}(1,-1)$, the pair $(a,b)$ has a bounded density and $\abs{b}\le1$, and the same bound follows by applying the estimate in $a$ for fixed $b$. Integrate $\min(1,C/(\lambda u))$ against $t\,u^{t-1}$.
+\end{proof}
+
+\leavevmode\phantomsection\label{d:boxes}\ignorespaces{}
+Let $a$ be a site, $l\ge R$, $Y=\{q:\abs{q-a}\le l\}$, $Y_1=\{q:\abs{q-a}\le l+R\}$, $Y_2=\{q:\abs{q-a}\le l+2R\}$, and let $\partial Y$ be the set of sites of $Y$ within distance $R$ of its complement.
+
+\begin{lemma}\label{lem:step}
+\leavevmode\phantomsection\label{d:lem4}\ignorespaces{}
+For $0<s<1/2$ and $\abs{a-y}>l+2R$,
+\[
+  \E\norm{G(a,y)}^s\le K(1+\lambda^{-s})\,\lambda^{-s}\,l^2\Bigl[\sum_{u\in\partial Y}\E\norm{G_Y(a,u)}^s\Bigr]\max_{l<\abs{r-a}\le l+2R}\E\norm{G(r,y)}^s,
+\]
+where $K$ depends only on $s$, $R$, $H_0$ and the densities.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{d:resample}\ignorespaces{}
+Let $G_o$ be the resolvent for the complement of $Y_1$. Two geometric resolvent identities give
+\[
+  G(a,y)=\sum G_Y(a,u)\,H_0(u,u')\,G(u',w')\,H_0(w',w)\,G_o(w,y),
+\]
+with $(u,u')$ crossing the boundary of $Y$ and $(w',w)$ crossing that of $Y_1$. Let $v'$ be an independent copy of $v$ and $G'$ the resolvent on the whole lattice with potential $v'$ on $Y_2$ and $v$ outside. Then $G'$ has the law of $G$, and
+\begin{multline*}
+  G_o(w,y)=G'(w,y)-\lambda\sum_{p\in Y_2\setminus Y_1}G_o(w,p)\,(v_p-v'_p)\,G'(p,y)\\
+  +\sum G_o(w,p)\,H_0(p,p')\,G'(p',y),
+\end{multline*}
+the last sum over $p$ outside $Y_1$ and $p'$ in $Y_1$. Insert the second identity into the first. Each term has the form $G_Y(a,u)$, times one or two middle factors among $G(u',w')$ and $G_o(w,p)$, times $G'(r,y)$ with $l<\abs{r-a}\le l+2R$. The sites $u',w',w,p$ belong to $Y_2\setminus Y$. Condition on all variables except $v$ at the sites which label the middle factors. The two outer factors are measurable for this conditioning and are independent of each other. By the Cauchy--Schwarz inequality and Lemma~\ref{lem:apriori} with $t=2s$, the conditional expectation of the middle factors is at most $C\lambda^{-s}$ for one factor and $C\lambda^{-2s}$ for two. Count the terms, using $\abs{v_p-v'_p}\le2$.
+\end{proof}
+
+\begin{lemma}\label{lem:decay}
+\leavevmode\phantomsection\label{d:lem5}\ignorespaces{}
+There are $\gamma$ in $(0,\Delta/2)$, $s,\mu,C>0$ with
+\[
+  \E\norm{G(q,p;z)}^s\le C\,e^{-\mu\abs{q-p}}
+\]
+for all $\lambda$ in $[\Delta/2,\Delta+\gamma/2]$ and all nonreal $z$ with $\abs{\mathrm{Re}\,z}\le\gamma/2$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{d:good}\ignorespaces{}
+By iterating Lemma~\ref{lem:step} and ending with Lemma~\ref{lem:apriori}, it suffices to find $l$ such that
+\[
+  K(1+\lambda^{-s})\,\lambda^{-s}\,l^2\sum_{u\in\partial Y}\E\norm{G_Y(a,u)}^s<1/2
+\]
+for all $a$, $\lambda$ and $z$ as above. Take $\alpha$ in $(5/\tau,1)$, $\gamma=l^{-\alpha}$, and let $\Good$ be the event that $\abs{v_q}\le(\Delta-\gamma)/\lambda$ for all $q$ in $Y$. The tail condition gives $\Prob(\text{not }\Good)\le C\,l^{2-\alpha\tau}$. Let $H'=H_0+\lambda v1_Y$ on the whole lattice, with resolvent kernel $G'$. On $\Good$ it has no spectrum in $(-\gamma,\gamma)$, and the Combes--Thomas estimate gives $\norm{G'(q,p)}\le(4/\gamma)\,e^{-m\gamma\abs{q-p}}$ with $m>0$ depending only on $H_0$. Moreover
+\[
+  G_Y(a,u)=G'(a,u)+\sum_{p\text{ outside }Y,\;p'\in Y}G'(a,p)\,H_0(p,p')\,G_Y(p',u).
+\]
+With Lemma~\ref{lem:apriori} this gives $\E\bigl[1_{\Good}\norm{G_Y(a,u)}^s\bigr]\le C\gamma^{-s}l\,e^{-sm\gamma(l-R)}$. On the complement H\"older's inequality and Lemma~\ref{lem:apriori} give $C\Prob(\text{not }\Good)^{1-2s}$. So the quantity to be bounded is at most
+\[
+  C\,l^3\Bigl(\gamma^{-s}l\,e^{-sm\gamma(l-R)}+l^{-(\alpha\tau-2)(1-2s)}\Bigr).
+\]
+Here $\gamma l=l^{1-\alpha}$ tends to infinity and $\alpha\tau-2>3$. For $s$ small both terms tend to $0$ as $l$ grows.
+\end{proof}
+
+\subsection{Pure point spectrum and the projection}\label{sec:pp}
+
+
+Put $\delta_0=\gamma/2$ and $I=[-\gamma/2,\gamma/2]$. Fix $\lambda$ in $[\Delta/2,\Delta+\delta_0]$ and a site $q$, and let $f_\eta(E)=\sum_p\norm{G(p,q;E+i\eta)}_{\HS}^2$. \phantomsection\label{d:pp}\ignorespaces{}It increases as $\eta$ decreases to $0$, and Lemma~\ref{lem:decay} shows that $\E f_\eta^{s/2}$ is bounded uniformly in $\eta$ and in $E$ in $I$. Hence the limit $f_0(E)$ is finite, almost surely, for almost every $E$ in $I$. Change $v_q$ with the other variables fixed. By the resolvent identity for a perturbation of rank two, $f_0(E)$ stays finite except when $E$ becomes an eigenvalue. By Fubini we may fix a value of $v_q$ for which $\mathcal N=\{E\in I:f_0(E)=\infty\}$ is a null set; call this set $\mathcal N_0$. For every other value of $v_q$, the set $\mathcal N$ is contained in the union of $\mathcal N_0$ and a countable set which may depend on that value. The continuous part of the spectral measure of $\Pi_q$ is carried by $\mathcal N$ and gives no mass to countable sets, so it is carried by $\mathcal N_0$, and spectral averaging over $v_q$ shows that it gives $\mathcal N_0$ no mass for almost every $v_q$. This proves (i).
+
+\leavevmode\phantomsection\label{d:proj}\ignorespaces{}
+Lemma~\ref{lem:decay} also shows that $0$ is almost surely not an eigenvalue. Then, strongly,
+\[
+  P_\lambda=\frac12-\frac1{2\pi}\lim_{Y\to\infty}\int_{-Y}^{Y}(H_\lambda-iy)^{-1}\,dy.
+\]
+For $\abs{y}\le1$ use $\norm{G(q,p;iy)}\le\abs{y}^{s-1}\norm{G(q,p;iy)}^s$ and Lemma~\ref{lem:decay}. For $\abs{y}>1$ combine $y$ and $-y$,
+\[
+  (H_\lambda-iy)^{-1}+(H_\lambda+iy)^{-1}=2\,(H_\lambda-iy)^{-1}H_\lambda\,(H_\lambda+iy)^{-1},
+\]
+whose blocks are at most $Cy^{-2}e^{-c\abs{q-p}}$. It follows that $\E\norm{P_\lambda(q,p)}\le C\,e^{-b\abs{q-p}}$, uniformly in $\lambda$; for $\lambda\le\Delta/2$ this is the Combes--Thomas estimate, since then there is a gap. By the Borel--Cantelli lemma $P_\lambda$ is almost surely weakly local, which is (ii).
+
+\subsection{The index}\label{sec:index}
+
+At $\lambda=0$ the $\Z_2$ index of the Fermi projection of $H_0(s)$ does not depend on $s$, since these projections are exponentially local, uniformly in $s$, and continuous in norm. \phantomsection\label{d:index}\ignorespaces{}For $H_0(0)$ the Fermi projection is the sum of a spin-up projection $Q$ and its time reversal, and $\dim\ker F=\dim\ker F_Q+\dim\ker F_Q^*$, which has the parity of $\Ind F_Q$. The latter is the Chern number up to sign \cite{BES,AG}. So $\indtwo F_0=1$.
+
+\leavevmode\phantomsection\label{d:J}\ignorespaces{}
+Constancy in $\lambda$ is the theorem of Stoiber \cite[Theorem 1.1 and Corollary 6.1]{S}. Its hypotheses hold for the family $H_\lambda$, $0\le\lambda\le\Delta+\delta_0$: the hopping has finite range; $H_\lambda$ is norm continuous in $\lambda$; there is a common mobility gap $J=(-\gamma/4,\gamma/4)$, by Lemma~\ref{lem:decay} for $\abs{\mathrm{Re}\,z}\le\gamma/2$ and $\lambda\ge\Delta/2$, and by the Combes--Thomas estimate otherwise; $0$ is almost surely not an eigenvalue; each $H_\lambda$ is time reversal invariant and ergodic. Hence $\indtwo F_\lambda=\indtwo F_0=1$ almost surely, which is (iii). \qed
+
+\section{What an experiment could measure}\label{sec:experiment}
+
+\leavevmode\phantomsection\label{d:exp}\ignorespaces{}The \hyperref[d:thm]{Theorem} is a statement about the infinite lattice. This section describes what of it could be looked for in a finite sample. The quantity to be measured is the correlation matrix $C=(C_{ij})$, where $C_{ij}$ are the matrix elements of $P$ between the sites and orbitals $i$, $j$ on one side of a cut. Its eigenvalues are the data.
+
+\subsection{What follows and what is heuristic} For the infinite lattice the following is exact. Vectors in the absolutely continuous subspace of $B$ leave every bounded region \phantomsection\label{d:time}\ignorespaces{}under the evolution $e^{-itB}$. In case (a), with $W=e^{2\pi iB}$ as in Section~\ref{sec:spectrum}, the operator $W^*L_1W-L_1$ is trace class, and by the index identity of \cite{ASS} its trace is $-n$. The evolution $e^{-itB}$ is generated by the correlation matrix and not by the Hamiltonian of the sample, so it has to be computed from measured data or engineered separately, as has been proposed for the entanglement Hamiltonian \cite{DVZ}.
+
+For large finite samples much less is exact. Suppose that the Hamiltonians of the samples converge strongly to the infinite one and that the Fermi level is not an eigenvalue of the latter. Then the cut matrices, extended by zero, converge strongly to $B$ when the regions exhaust the half plane, so under the hypotheses of the \hyperref[d:thm]{Theorem} every number in $[0,1]$ is a limit of their eigenvalues. No rate follows.
+
+The next statement is a heuristic. On a torus or cylinder \phantomsection\label{d:phi}\ignorespaces{}threaded by a flux $\varphi$, the eigenvalues whose eigenvectors sit at one cut should move across the whole interval $(0,1)$ as $\varphi$ runs through a period, $\abs{n}$ of them net, in opposite directions on the two cuts. The trace of $W^*L_1W-L_1$, restricted to a window around one point where the line bounding $L_1$ meets a cut, should then be close to $-n$ or $n$. This is what one would look for in the laboratory, and it is the behaviour seen in Figure~\ref{fig:ent}, but it does not follow from the \hyperref[d:thm]{Theorem}.
+
+The \hyperref[d:thm]{Theorem} gives no sample size and no spacing of eigenvalues. It says nothing about the rest of the spectrum: the dimers of Section~\ref{sec:statement} have index $0$ and eigenvalues dense in $[0,1]$, so a cut spectrum without gaps does not by itself show that an insulator is topological. It has no converse, since two decoupled copies with Chern numbers $1$ and $-1$ have index $0$ and a continuous cut spectrum. In the $\Z_2$ case no transported charge is predicted: the trace above vanishes by time reversal and only the multiplicity remains. Nothing is said about interactions, metals, conductance or edge modes. At a temperature $T>0$, in units of energy, if there is a true spectral gap of half width $D$ around the Fermi level, the thermal correlation matrix differs from $P$ in norm by at most $1/(1+e^{D/T})$, which is $0.0067$ for $T=D/5$, and by Weyl's inequality no eigenvalue of the cut matrix moves by more. With only a mobility gap there is no such bound.
+
+\subsection{Platforms and readout} \leavevmode\phantomsection\label{d:meas}\ignorespaces{}In acoustic, mechanical or microwave resonators and in electric circuits, $C$ can be obtained from the complex response between all pairs of sites in the region, integrated up to a cut-off frequency in the gap, or from the mode shapes below the cut-off. The filled band is then emulated and there are no fermions, and a Chern band needs broken reciprocity. Photonic lattices allow the same through spectrally resolved amplitude and phase; in driven waveguide arrays $P$ projects onto a band of quasi-energies, and anomalous Floquet phases, whose bands have index $0$, are outside the statement. For ultracold fermions in optical lattices the entries of $C$ are equal-time correlators; distant off-diagonal elements are the hard part \cite{PHE}, while bond operators between neighbouring sites have been measured in an experiment with bosonic caesium atoms \cite{IKW}. We know of no probe of an electronic material which returns $C$ site by site. In a $\Z_2$ experiment the antiunitary symmetry has to be emulated with a pseudospin, and the accuracy of the emulation limits what can be concluded.
+
+\subsection{Sizes} \leavevmode\phantomsection\label{d:size}\ignorespaces{}The estimates below are for the two-band Chern model
+\[
+H(k)=\sin k_1\,\sigma_x+\sin k_2\,\sigma_y+(M+\cos k_1+\cos k_2)\,\sigma_z,\qquad M=-1,
+\]
+with hopping unit $J$, on an $L\times L$ torus. They are properties of a model and not predictions for a particular apparatus. For $L=16$ there are $512$ resonators, the cut region has $256$, and $C$ is a $256\times256$ Hermitian matrix. In the clean model $14$ eigenvalues lie in $[0.1,0.9]$, seven at each cut, with spacings of order $0.1$, so they are wanted to about $0.05$. The windowed trace is $-0.85$, $-0.96$ and $-0.99$ for $L=8$, $12$ and $16$.
+
+\leavevmode\phantomsection\label{d:line}\ignorespaces{}Suppose that all resonances have a Lorentzian line shape of full width $g$ at half maximum. Integrate the response up to a frequency at distance $D$ from the nearest mode. Then $C$ is diagonal in the true modes, with weights which differ from $1$ or $0$ by at most $\frac12-\frac1\pi\arctan(2D/g)\approx g/(2\pi D)$, and this bounds the error of every eigenvalue. The clean model has $D=J$, so $g=0.2J$ gives a bound of $0.032$ (the computed error is $0.018$); the modes need not be resolved. In the disordered sample of Figure~\ref{fig:ent}(b), at zero flux, the modes nearest the cut-off are only $0.011J$ from it and the bound is of no use. The computed errors of the eigenvalues in $[0.1,0.9]$ are $0.027$, $0.079$ and $0.16$ for $g=0.02J$, $0.05J$ and $0.2J$. The windowed trace is much less sensitive: at the cut $y=0$ it is $-0.955$ for the exact projection (at the other cut it is $0.87$) and $-0.95$, $-0.96$, $-0.98$ and $-0.88$ for $g=0.02J$, $0.05J$, $0.2J$ and $0.5J$. It is the better first target.
+
+Independent Gaussian errors of root mean square $s$ on the entries of a $256\times256$ matrix give an error of norm about $32s$, so $s=0.0016$ keeps every eigenvalue within about $0.05$. In five random trials on the clean matrix the largest error in $[0.1,0.9]$ was $0.007$, $0.030$ and $0.088$ for $s=0.0016$, $0.005$ and $0.01$. If one repetition contributes a variance of at most $1/4$ to an entry, then $s=0.005$ needs $10^4$ repetitions per setting.
+
+\subsection{Published work} We know of no experiment which has measured the entanglement spectrum of a Chern or $\Z_2$ insulator under a spatial cut. The closest are in acoustics. Lin et al.\ \cite{Lin} reconstructed correlation matrices of one- and two-dimensional phononic crystals from measured acoustic pump--probe responses, assuming lattice translation symmetry and removing damping, and obtained entanglement spectra and entropies from them, for models of Su--Schrieffer--Heeger type and inversion-protected honeycomb crystals. Li et al.\ \cite{LPZ} report a test of the correspondence between bulk and entanglement spectra in acoustic crystals, and Lai et al.\ \cite{LLP} observed a signature of the entanglement spectrum of an acoustic higher-order insulator. In other settings the entanglement spectrum of a one-dimensional symmetry-protected state was measured on a quantum processor \cite{CKRN}, and entanglement Hamiltonians of spin chains have been learned in trapped-ion simulators \cite{KBE,Jos}. Schemes for measuring entanglement spectra or single-particle density matrices of cold atoms are given in \cite{PZS,DVZ,PHE}, and \cite{KL} relates entanglement entropy to current noise. Several works realize the underlying insulators without measuring the cut spectrum. Jotzu et al.\ realized the Haldane model with cold atoms \cite{Jot}, and Aidelsburger et al.\ measured the Chern number of Hofstadter bands \cite{Aid}. Berry curvature has been reconstructed \cite{Fla} and edge modes have been imaged \cite{Bra} in other cold atom experiments. Chern bands have also been built from gyroscopes \cite{Mit}, and a Chern circuit has been proposed and simulated \cite{Hof}. Disorder-induced topological phases have been observed in photonics, both without time reversal symmetry \cite{Stu} and with it \cite{Che}. Entanglement spectra of disordered Chern insulators have been computed numerically \cite{PHB}.
+
+\begin{figure}[tbp]
+\centering
+\leavevmode\phantomsection\label{d:fig}\ignorespaces{}%
+\includegraphics[width=0.98\textwidth]{fig_entanglement.pdf}
+\caption{Eigenvalues of the cut matrix in $(0.02,0.98)$ against the flux $\varphi$, for a $16\times16$ torus at half filling cut into two halves, at $41$ values of $\varphi$. The model in (a) and (b) is the two-band Chern model of Section~\ref{sec:experiment}, not the Kane--Mele model of Section~\ref{sec:example}. Filled circles mark eigenvectors with most of their weight near one cut, open squares near the other. (a) Clean insulator, $M=-1$. (b) The same with one sample of on-site disorder, uniform in $[-2J,2J]$. (c) An insulator of index $0$ made of vertical dimers with random angles, on which the flux does not act. In (a) and (b) the two families move in opposite directions; in (c) the lines are flat. The figure illustrates the heuristic on a finite model. It is not evidence for the \hyperref[d:thm]{Theorem}, and it was not checked that the Fermi level in (b) lies in a mobility gap of the infinite system. In the labels of the figure, $\xi$ is the eigenvalue, $W$ is the width of the disorder distribution (not the unitary $e^{2\pi iB}$), and the two cuts are the lines $y=0$ and $y=L/2$.}
+\label{fig:ent}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+The theorem describes the absolutely continuous part of the spectrum of $B$ only.
+\begin{enumerate}[label=\arabic*.]
+\item For the projections $P_\lambda$ of Proposition~\ref{prop:example}, does $B$ have eigenvalues or singular continuous spectrum in $(0,1)$? The direct sum of Section~\ref{sec:statement} shows that for a general weakly local projection the point spectrum can be dense. That example has a decoupled summand, and we do not know what happens when there is none. The proof finds an absolutely continuous part through \cite[Theorem 2.1]{ABJ}, which says nothing about the complementary part.
+\item For the same projections, is the multiplicity of the absolutely continuous spectrum of $B$ equal to $2$? The index bounds it from below only, and nothing in the proof bounds it from above.
+\item Localization for a topologically nontrivial time reversal invariant model at large disorder is recorded as open in \cite[Remark 2.6]{BSS}; Proposition~\ref{prop:example} concerns coupling just above $\Delta$. Lemma~\ref{lem:decay} uses $\lambda\le\Delta+\gamma/2$: on a finite box the potential is then, with high probability, too weak to close the gap of $H_0$, and this fails for large $\lambda$.
+\item Does the flow of Section~\ref{sec:experiment} hold on large tori: do the eigenvalues of the cut matrices cross $(0,1)$, $\abs{n}$ of them net at each cut, as the flux runs through a period? The proof does not reach this. It rests on the trace class commutator of $L_1$ with $e^{2\pi iB}$ on the infinite lattice and on \cite[Theorem 2.1]{ABJ}, and strong convergence of finite cut matrices only places eigenvalues densely in $[0,1]$, with no control of how they move with the flux.
+\end{enumerate}
+
+\section*{Code and data availability}
+The scripts for the finite-size numbers and the figure are available at \url{https://github.com/yspennstate/entanglement-spectrum-nonzero-index}. No external datasets are used, and the proofs do not depend on numerical computation.
+
+The results are part of the Math Brain program (\url{https://github.com/yspennstate/math-brain-public}); its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{\large Declaration of generative AI and AI-assisted technologies}
+The research reported here was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+Claude agents (Anthropic) derived the proofs, ran the finite-size computations, drew the figure and wrote the text. Separate Claude agents read the proofs and checked cited statements against their sources. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\appendix
+
+\section{Printed results used}\label{sec:appendix}
+
+Used in the proof of the \hyperref[d:thm]{Theorem}:
+\begin{enumerate}[label=\arabic*.,series=printed]
+\item \cite[Theorem 2.1]{ABJ}, structure of a unitary with nonzero relative index and trace class commutator (Section~\ref{sec:spectrum} (a)).
+\item \cite[Theorem 2.3]{BC}, the time reversal symmetric version (Section~\ref{sec:spectrum} (b)).
+\item The Kato--Rosenblum theorem, in the form of Birman and Krein for unitaries (Section~\ref{sec:spectrum}).
+\item Stability of the $\Z_2$ index of odd symmetric Fredholm operators \cite{AS,SB} (Sections~\ref{sec:statement} and~\ref{sec:flux}).
+\item The algebra and ideal properties of weakly local and confined operators \cite[Section 2.1]{BSS} (Section~\ref{sec:proof}).
+\end{enumerate}
+
+Also used in the proof of the \hyperref[d:thm]{Theorem}: \cite[Lemma A.1]{BSS} ($F$ is Fredholm, Section~\ref{sec:statement}), Steps 1 to 3 of the proof of \cite[Lemma 4.7]{BSS} (formula \eqref{eq:flux}), and \cite[Lemma 4.8]{BSS}, which rests on \cite[Theorem 4.5]{BSS} (Proposition~\ref{prop:index}).
+
+Used in the example, in addition:
+\begin{enumerate}[resume*=printed]
+\item \cite[Lemma 3.1]{AENSS}, the weak $L^1$ bound for dissipative matrices (Lemma~\ref{lem:apriori}).
+\item The Combes--Thomas estimate (Lemma~\ref{lem:decay}, Sections~\ref{sec:pp} and~\ref{sec:index}).
+\item The de la Vall\'ee Poussin theorem on the support of singular measures, and spectral averaging for monotone perturbations of finite rank (Section~\ref{sec:pp}).
+\item The equality of the flux index and the Chern number for periodic Hamiltonians \cite{BES,AG} (Section~\ref{sec:index}).
+\item \cite[Theorem 1.1 and Corollary 6.1]{S}, constancy of the index along a path with a mobility gap (Section~\ref{sec:index}).
+\item That the Kane--Mele Hamiltonian without Rashba coupling has a phase in which the spin-up block has Chern number $+1$ or $-1$ \cite{KM,H} (Section~\ref{sec:model}).
+\end{enumerate}
+
+Used in Section~\ref{sec:experiment}: the identity between the index of a pair of projections whose difference is trace class and the trace of that difference \cite{ASS}.
+
+Quoted for attribution only, not used in any proof: \cite[Theorem 2.1]{BW}, \cite[Theorem 2.1]{BC}, \cite[Theorem 1.1]{BY}, \cite[Section 6.2 and Remark 2.6]{BSS}, \cite{PRR}, \cite{ASFH}, \cite{ETV}, \cite{F}, \cite{PHB}.
+
+\begin{thebibliography}{ASFH}
+
+\bibitem[ABJ]{ABJ} J. Asch, O. Bourget, A. Joye, On stable quantum currents, \emph{J. Math. Phys.} 61 (2020) 092104, \href{https://doi.org/10.1063/5.0005737}{doi:10.1063/5.0005737}. \href{https://arxiv.org/abs/1906.08181}{arXiv:1906.08181}, there titled Engineering stable quantum currents at bulk boundaries (theorem number as in arXiv).
+
+\bibitem[AENSS]{AENSS} M. Aizenman, A. Elgart, S. Naboko, J. H. Schenker, G. Stolz, Moment analysis for localization in random Schr\"odinger operators, \emph{Invent. Math.} 163 (2006) 343--413, \href{https://doi.org/10.1007/s00222-005-0463-y}{doi:10.1007/s00222-005-0463-y}. \href{https://arxiv.org/abs/math-ph/0308023}{arXiv:math-ph/0308023} (lemma number as in arXiv).
+
+\bibitem[AG]{AG} M. Aizenman, G. M. Graf, Localization bounds for an electron gas, \emph{J. Phys. A} 31 (1998) 6783--6806, \href{https://doi.org/10.1088/0305-4470/31/32/004}{doi:10.1088/0305-4470/31/32/004}.
+
+\bibitem[Aid]{Aid} M. Aidelsburger, M. Lohse, C. Schweizer, M. Atala, J. T. Barreiro, S. Nascimb\`ene, N. R. Cooper, I. Bloch, N. Goldman, Measuring the Chern number of Hofstadter bands with ultracold bosonic atoms, \emph{Nat. Phys.} 11 (2015) 162, \href{https://arxiv.org/abs/1407.4205}{arXiv:1407.4205}.
+
+\bibitem[AS]{AS} M. F. Atiyah, I. M. Singer, Index theory for skew-adjoint Fredholm operators, \emph{Publ. Math. IH\'ES} 37 (1969) 5--26, \href{https://doi.org/10.1007/BF02684885}{doi:10.1007/BF02684885}.
+
+\bibitem[ASFH]{ASFH} M. Aizenman, J. H. Schenker, R. M. Friedrich, D. Hundertmark, Finite-volume fractional-moment criteria for Anderson localization, \emph{Commun. Math. Phys.} 224 (2001) 219--253, \href{https://doi.org/10.1007/s002200100441}{doi:10.1007/s002200100441}. \href{https://arxiv.org/abs/math-ph/9910022}{arXiv:math-ph/9910022}.
+
+\bibitem[ASS]{ASS} J. Avron, R. Seiler, B. Simon, The index of a pair of projections, \emph{J. Funct. Anal.} 120 (1994) 220, \href{https://doi.org/10.1006/jfan.1994.1031}{doi:10.1006/jfan.1994.1031}.
+
+\bibitem[BC]{BC} A. Bols, C. Cedzich, Absolutely continuous edge spectrum of topological insulators with an odd time-reversal symmetry, \emph{Lett. Math. Phys.} 114 (2024) 99, \href{https://doi.org/10.1007/s11005-024-01846-4}{doi:10.1007/s11005-024-01846-4}. \href{https://arxiv.org/abs/2203.05474}{arXiv:2203.05474} (theorem numbers as in arXiv).
+
+\bibitem[BES]{BES} J. Bellissard, A. van Elst, H. Schulz-Baldes, The noncommutative geometry of the quantum Hall effect, \emph{J. Math. Phys.} 35 (1994) 5373--5451, \href{https://doi.org/10.1063/1.530758}{doi:10.1063/1.530758}.
+
+\bibitem[Bra]{Bra} C. Braun, R. Saint-Jalm, A. Hesse, J. Arceri, I. Bloch, M. Aidelsburger, Real-space detection and manipulation of topological edge modes with ultracold atoms, \emph{Nat. Phys.} 20 (2024) 1306, \href{https://arxiv.org/abs/2304.01980}{arXiv:2304.01980}.
+
+\bibitem[BSS]{BSS} A. Bols, J. Schenker, J. Shapiro, Fredholm homotopies for strongly-disordered 2D insulators, \emph{Commun. Math. Phys.} 397 (2023) 1163--1190, \href{https://doi.org/10.1007/s00220-022-04511-w}{doi:10.1007/s00220-022-04511-w}. \href{https://arxiv.org/abs/2110.07068v4}{arXiv:2110.07068v4}.
+
+\bibitem[BW]{BW} A. Bols, A. H. Werner, Absolutely continuous edge spectrum of Hall insulators on the lattice, \emph{Ann. Henri Poincar\'e} 23 (2022) 549--554, \href{https://doi.org/10.1007/s00023-021-01097-2}{doi:10.1007/s00023-021-01097-2}. \href{https://arxiv.org/abs/2101.08603}{arXiv:2101.08603} (theorem number as in arXiv).
+
+\bibitem[BY]{BY} S. Becker, M. Yang, Don't mind the gap: absolutely continuous edge spectrum in a mobility gap, preprint (2026), \href{https://arxiv.org/abs/2609.25000}{arXiv:2609.25000}.
+
+\bibitem[Che]{Che} X.-D. Chen, Z.-X. Gao, X. Cui, H.-C. Mo, W.-J. Chen, R.-Y. Zhang, C. T. Chan, J.-W. Dong, Realization of time-reversal invariant photonic topological Anderson insulators, \emph{Phys. Rev. Lett.} 133 (2024) 133802, \href{https://arxiv.org/abs/2408.07267}{arXiv:2408.07267}.
+
+\bibitem[CKRN]{CKRN} K. Choo, C. W. von Keyserlingk, N. Regnault, T. Neupert, Measurement of the entanglement spectrum of a symmetry-protected topological state using the IBM quantum computer, \emph{Phys. Rev. Lett.} 121 (2018) 086808, \href{https://arxiv.org/abs/1804.09725}{arXiv:1804.09725}.
+
+\bibitem[DVZ]{DVZ} M. Dalmonte, B. Vermersch, P. Zoller, Quantum simulation and spectroscopy of entanglement Hamiltonians, \emph{Nat. Phys.} 14 (2018) 827, \href{https://arxiv.org/abs/1707.04455}{arXiv:1707.04455}.
+
+\bibitem[ETV]{ETV} A. Elgart, M. Tautenhahn, I. Veseli\'c, Anderson localization for a class of models with a sign-indefinite single-site potential via fractional moment method, \emph{Ann. Henri Poincar\'e} 12 (2011) 1571--1599, \href{https://doi.org/10.1007/s00023-011-0112-5}{doi:10.1007/s00023-011-0112-5}. \href{https://arxiv.org/abs/1011.5648}{arXiv:1011.5648}.
+
+\bibitem[F]{F} L. Fidkowski, Entanglement spectrum of topological insulators and superconductors, \emph{Phys. Rev. Lett.} 104 (2010) 130502, \href{https://doi.org/10.1103/PhysRevLett.104.130502}{doi:10.1103/PhysRevLett.104.130502}. \href{https://arxiv.org/abs/0909.2654}{arXiv:0909.2654}.
+
+\bibitem[Fla]{Fla} N. Fl\"aschner, B. S. Rem, M. Tarnowski, D. Vogel, D.-S. L\"uhmann, K. Sengstock, C. Weitenberg, Experimental reconstruction of the Berry curvature in a topological Bloch band, \emph{Science} 352 (2016) 1091, \href{https://arxiv.org/abs/1509.05763}{arXiv:1509.05763}.
+
+\bibitem[H]{H} F. D. M. Haldane, Model for a quantum Hall effect without Landau levels: condensed-matter realization of the ``parity anomaly'', \emph{Phys. Rev. Lett.} 61 (1988) 2015--2018, \href{https://doi.org/10.1103/PhysRevLett.61.2015}{doi:10.1103/PhysRevLett.61.2015}.
+
+\bibitem[Hof]{Hof} T. Hofmann, T. Helbig, C. H. Lee, M. Greiter, R. Thomale, Chiral voltage propagation in a self-calibrated topolectrical Chern circuit, \emph{Phys. Rev. Lett.} 122 (2019) 247702, \href{https://arxiv.org/abs/1809.08687}{arXiv:1809.08687}.
+
+\bibitem[IKW]{IKW} A. Impertro, S. Karch, J. F. Wienand, S. Huh, C. Schweizer, I. Bloch, M. Aidelsburger, Local readout and control of current and kinetic energy operators in optical lattices, \emph{Phys. Rev. Lett.} 133 (2024) 063401, \href{https://arxiv.org/abs/2312.13268}{arXiv:2312.13268}.
+
+\bibitem[Jos]{Jos} M. K. Joshi, C. Kokail, R. van Bijnen, F. Kranzl, T. V. Zache, R. Blatt, C. F. Roos, P. Zoller, Exploring large-scale entanglement in quantum simulation, \emph{Nature} 624 (2023) 539, \href{https://arxiv.org/abs/2306.00057}{arXiv:2306.00057}.
+
+\bibitem[Jot]{Jot} G. Jotzu, M. Messer, R. Desbuquois, M. Lebrat, T. Uehlinger, D. Greif, T. Esslinger, Experimental realisation of the topological Haldane model, \emph{Nature} 515 (2014) 237, \href{https://arxiv.org/abs/1406.7874}{arXiv:1406.7874}.
+
+\bibitem[KBE]{KBE} C. Kokail, R. van Bijnen, A. Elben, B. Vermersch, P. Zoller, Entanglement Hamiltonian tomography in quantum simulation, \emph{Nat. Phys.} 17 (2021) 936, \href{https://arxiv.org/abs/2009.09000}{arXiv:2009.09000}.
+
+\bibitem[KL]{KL} I. Klich, L. Levitov, Quantum noise as an entanglement meter, \emph{Phys. Rev. Lett.} 102 (2009) 100502, \href{https://arxiv.org/abs/0804.1377}{arXiv:0804.1377}.
+
+\bibitem[KM]{KM} C. L. Kane, E. J. Mele, $Z_2$ topological order and the quantum spin Hall effect, \emph{Phys. Rev. Lett.} 95 (2005) 146802, \href{https://doi.org/10.1103/PhysRevLett.95.146802}{doi:10.1103/PhysRevLett.95.146802}.
+
+\bibitem[Lin]{Lin} Z.-K. Lin, Y. Zhou, B. Jiang, B.-Q. Wu, L.-M. Chen, X.-Y. Liu, L.-W. Wang, P. Ye, J.-H. Jiang, Measuring entanglement entropy and its topological signature for phononic systems, \emph{Nat. Commun.} 15 (2024) 1601, \href{https://doi.org/10.1038/s41467-024-45887-8}{doi:10.1038/s41467-024-45887-8}.
+
+\bibitem[LLP]{LLP} P. Lai, Y. Liu, Z. Pu, Y. Tang, H. Liu, W. Deng, H. Cheng, Z. Liu, S. Chen, Observation of entanglement spectrum signature for higher-order topology, \emph{Sci. China Phys. Mech. Astron.} 69 (2026) 234311, \href{https://doi.org/10.1007/s11433-025-2823-3}{doi:10.1007/s11433-025-2823-3}.
+
+\bibitem[LPZ]{LPZ} S.-F. Li, N.-W. Pei, C.-Y.-Y. Zhou, X.-Y. Zou, J.-C. Cheng, Experimental validation of the bulk-entanglement spectrum correspondence, \emph{Sci. China Phys. Mech. Astron.} 68 (2025) 124311, \href{https://doi.org/10.1007/s11433-025-2772-0}{doi:10.1007/s11433-025-2772-0}.
+
+\bibitem[Mit]{Mit} N. P. Mitchell, L. M. Nash, D. Hexner, A. M. Turner, W. T. M. Irvine, Amorphous topological insulators constructed from random point sets, \emph{Nat. Phys.} 14 (2018) 380, \href{https://arxiv.org/abs/1612.09267}{arXiv:1612.09267}.
+
+\bibitem[PHB]{PHB} E. Prodan, T. L. Hughes, B. A. Bernevig, Entanglement spectrum of a disordered topological Chern insulator, \emph{Phys. Rev. Lett.} 105 (2010) 115501, \href{https://doi.org/10.1103/PhysRevLett.105.115501}{doi:10.1103/PhysRevLett.105.115501}. \href{https://arxiv.org/abs/1005.5148}{arXiv:1005.5148}.
+
+\bibitem[PHE]{PHE} L. A. Pe\~na Ardila, M. Heyl, A. Eckardt, Measuring the single-particle density matrix for fermions and hard-core bosons in an optical lattice, \emph{Phys. Rev. Lett.} 121 (2018) 260401, \href{https://arxiv.org/abs/1806.08171}{arXiv:1806.08171}.
+
+\bibitem[PRR]{PRR} G. Panati, C. Rojas-Molina, V. Rossi, Dynamical delocalization in disordered 2D Chern insulators, preprint (2026), \href{https://arxiv.org/abs/2604.27194}{arXiv:2604.27194}.
+
+\bibitem[PZS]{PZS} H. Pichler, G. Zhu, A. Seif, P. Zoller, M. Hafezi, Measurement protocol for the entanglement spectrum of cold atoms, \emph{Phys. Rev. X} 6 (2016) 041033, \href{https://arxiv.org/abs/1605.08624}{arXiv:1605.08624}.
+
+\bibitem[S]{S} T. Stoiber, A spectral localizer approach to strong topological invariants in the mobility gap regime, \emph{Commun. Math. Phys.} 406 (2025) 184, \href{https://doi.org/10.1007/s00220-025-05359-6}{doi:10.1007/s00220-025-05359-6}. \href{https://arxiv.org/abs/2410.22214}{arXiv:2410.22214} (theorem and corollary numbers as in arXiv).
+
+\bibitem[SB]{SB} H. Schulz-Baldes, $\Z_2$-indices and factorization properties of odd symmetric Fredholm operators, \emph{Doc. Math.} 20 (2015) 1481--1500, \href{https://doi.org/10.4171/dm/524}{doi:10.4171/dm/524}.
+
+\bibitem[Stu]{Stu} S. St\"utzer, Y. Plotnik, Y. Lumer, P. Titum, N. H. Lindner, M. Segev, M. C. Rechtsman, A. Szameit, Photonic topological Anderson insulators, \emph{Nature} 560 (2018) 461, \href{https://arxiv.org/abs/2104.10364}{arXiv:2104.10364}.
+
+\bibitem[BrF]{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[MB1]{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MB2]{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+% amsart prints the address at \end{document}; print it here so the table stays last
+\makeatletter\enddoc@text\let\enddoc@text\relax\makeatother
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\hline
+Symbol & Meaning & Section & Introduced \\
+\hline
+\endhead
+\hline
+\endfoot
+$\Z$, $\C$, $\ell^2$, $L^2$, $L^1$ & integers, complex numbers, square summable and square integrable spaces, integrable functions (weak $L^1$ bound) & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:weak}, first display \\
+$x$, $y$, $x_1$, $x_2$; $i$ & lattice points and their coordinates; imaginary unit & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:weak}, first display \\
+$H$, $N$, $A_{xy}$, $\abs{x}$ & lattice Hilbert space, orbitals per site of $\Z^2$, blocks of an operator, max norm & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:weak}, first display \\
+weakly local; $\nu$, $\mu$, $C_\mu$ & decay condition on the blocks and its constants & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:weak}, first display \\
+$L_1$, $L_2$ & projections onto $x_1\ge0$ and $x_2\ge0$ & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:flux}, before the Theorem \\
+$U$, $F$, $\Ind$ & flux unitary, $PUP+1-P$, Fredholm index & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:flux}, before the Theorem \\
+$\Theta$, $\indtwo$ & odd time reversal, kernel dimension mod $2$ & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:flux}, before the Theorem \\
+$P$, $B$, $n$ & projection, $L_2PL_2$, index of $F$ & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:thm}, Theorem \\
+multiplicity at least $m$ & a reducing part equal to multiplication by $t$ on $L^2((0,1);\C^m)$ & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:gap}, after the Theorem \\
+$1$ with a set or event as subscript & spectral projection (of an operator) or indicator function & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:gap}, after the Theorem \\
+$\norm{\cdot}$ without subscript, $[\cdot,\cdot]$, ${}^*$ & operator norm, commutator, adjoint & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:weak}, first display \\
+mobility gap; $\Delta$, $\mu$ (Section~\ref*{sec:statement} only) & interval as in Definition 2.5 of Bols, Schenker and Shapiro, Fermi level in it & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:gap}, after the Theorem \\
+$H$ (after the Theorem) & a self-adjoint local Hamiltonian & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:gap}, after the Theorem \\
+$\delta_{x,a}$, $a$, $b$, $t_x$, $v_x$, $e_2$ (dimer example) & basis vector, orbital labels, random angles, dimer vectors, unit vector & \S\ref{sec:statement}, p.~\pageref{sec:statement} & p.~\pageref{d:dimer}, last paragraph \\
+$T(W)$ & the operator $L_1WL_1+1-L_1$ built from a unitary $W$ & \S\ref{sec:proof}, p.~\pageref{sec:proof} & p.~\pageref{d:TW}, first paragraph \\
+sector step function; $\eta$, $\kappa$, $k_0$, $\eta_0$ & function equal to $1$ above and $0$ below two cones, its constants, the one coming from the flux & \S\ref{sec:flux}, p.~\pageref{sec:flux} & p.~\pageref{d:sector}, definition \\
+$K$, $D(x)$, $S$, $C$ & cone constant, distance from the cones, class of operators confined to them, constant & \S\ref{sec:flux}, p.~\pageref{sec:flux} & p.~\pageref{d:cone}, before Lemma~\ref*{lem:trace} \\
+$A$, $E$, $g$, $t$, $m$, $k$, $\norm{\cdot}_1$ (Lemma~\ref*{lem:trace}) & self-adjoint operator, $A-A^2$, entire function and its variable, summation integers, trace norm & \S\ref{sec:flux}, p.~\pageref{sec:flux} & p.~\pageref{d:lem1}, Lemma~\ref*{lem:trace} \\
+$X$; $v$, $w$, $y$, $z$ (proof of Lemma~\ref*{lem:sector}) & $(1-P)\eta P$; summation sites & \S\ref{sec:flux}, p.~\pageref{sec:flux} & p.~\pageref{d:X}, proof of Lemma~\ref*{lem:sector} \\
+confined in direction $2$; quasi-projection in direction $2$ & notions of Definitions 2.3 and 2.7 of Bols, Schenker and Shapiro: decay away from the line $x_2=0$; self-adjoint weakly local $A$ with $A-A^2$ so confined & \S\ref{sec:flux}, p.~\pageref{sec:flux} & p.~\pageref{d:prop1}, proof of Proposition~\ref*{prop:index} \\
+$\eta_s$, $s$, $t$ (proof of Proposition~\ref*{prop:index}) & linear path from $\eta_0$ to $L_2$ and its parameter, parameter of the second path & \S\ref{sec:flux}, p.~\pageref{sec:flux} & p.~\pageref{d:prop1}, proof of Proposition~\ref*{prop:index} \\
+$W$, $V$, $V'$, $\psi$, $t$ (Section~\ref*{sec:spectrum}) & $e^{2\pi iB}$, its trace class perturbation, the remaining summand, a vector, a variable in $(0,1)$ & \S\ref{sec:spectrum}, p.~\pageref{sec:spectrum} & p.~\pageref{d:W}, first paragraph, (a), (b) \\
+$S$ (Section~\ref*{sec:spectrum} only) & bilateral shift part of $V$ & \S\ref{sec:spectrum}, p.~\pageref{sec:spectrum} & p.~\pageref{d:V}, (a), (b) \\
+$A$, $B$ (Section~\ref*{sec:model} labels) & the two sublattice labels & \S\ref{sec:model}, p.~\pageref{sec:model} & p.~\pageref{d:model}, first paragraph \\
+$q$, $x$, $a$, $\Pi_q$, $\abs{q-q'}$ & site, its cell and sublattice, spin projection, distance of cells & \S\ref{sec:model}, p.~\pageref{sec:model} & p.~\pageref{d:model}, first paragraph \\
+$H_0$, $H_0(s)$, $s$, $R$, $\Delta$ (Section~\ref*{sec:example}) & periodic Hamiltonian, path, its parameter, range, distance of $0$ from the spectrum & \S\ref{sec:model}, p.~\pageref{sec:model} & p.~\pageref{d:model}, first paragraph \\
+$v_q$, $c$, $\tau$, $r$, $t$ (density), $\Prob$ & random potential, tail constant and exponent, tail variable, density variable, probability & \S\ref{sec:model}, p.~\pageref{sec:model} & p.~\pageref{d:pot}, second paragraph \\
+$\lambda$, $H_\lambda$, $P_\lambda$, $F_\lambda$ & coupling, Hamiltonian, Fermi projection at $0$, its flux operator & \S\ref{sec:model}, p.~\pageref{sec:model} & p.~\pageref{d:pot}, second paragraph \\
+$\delta_0$ & width of the coupling range & \S\ref{sec:model}, p.~\pageref{sec:model} & p.~\pageref{d:prop2}, Proposition~\ref*{prop:example} \\
+$\spec$, $c'$, $E_0$ & spectrum, a constant potential value, a point of $\spec H_0$ & \S\ref{sec:model}, p.~\pageref{sec:model} & p.~\pageref{d:E0}, after Proposition~\ref*{prop:example} \\
+$Y$, $q$, $p$, $H_Y$, $G_Y$, $G$, $z$ & set of sites, two sites, restriction, resolvent blocks, spectral parameter & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:G}, first paragraph \\
+$t$, $C_t$ (Lemma~\ref*{lem:apriori}) & moment exponent and constant & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:lem3}, Lemma~\ref*{lem:apriori} \\
+$\Pi$, $M$, $m$, $V$, $c_m$, $u$, $w$, $a$, $b$, $\Leb$ (proof of Lemma~\ref*{lem:apriori}) & projection on one or two sites, Schur complement, its size, potential block, constant, level, real shift, half sum and half difference of two potentials, Lebesgue measure & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:schur}, proof of Lemma~\ref*{lem:apriori} \\
+$a$, $l$, $Y$, $Y_1$, $Y_2$, $\partial Y$ (from Lemma~\ref*{lem:step}) & central site, box radius, boxes, inner boundary & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:boxes}, before Lemma~\ref*{lem:step} \\
+$y$, $r$ (Lemma~\ref*{lem:step}) & far site, intermediate site & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:lem4}, Lemma~\ref*{lem:step} \\
+$s$, $K$ (Lemma~\ref*{lem:step}), $\E$ followed by a random quantity & moment exponent, constant, expectation over the potential & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:lem4}, Lemma~\ref*{lem:step} \\
+$G_o$, $v'$, $G'$; $u$, $u'$, $w$, $w'$, $p$, $p'$ (proof of Lemma~\ref*{lem:step}) & resolvent outside $Y_1$, independent copy, re-sampled resolvent, sites & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:resample}, proof of Lemma~\ref*{lem:step} \\
+$\gamma$, $s$, $\mu$, $C$ (Lemma~\ref*{lem:decay}); $\mathrm{Re}$ & energy scale, moment exponent, decay rate, constant; real part & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:lem5}, Lemma~\ref*{lem:decay} \\
+$\Good$, $\alpha$, $m$, $H'$, $G'$ (proof of Lemma~\ref*{lem:decay}) & event of small potential, exponent, decay constant, Hamiltonian with potential cut to $Y$, its resolvent & \S\ref{sec:moments}, p.~\pageref{sec:moments} & p.~\pageref{d:good}, proof of Lemma~\ref*{lem:decay} \\
+$I$, $\eta$, $E$ (Section~\ref*{sec:pp}), $f_\eta$, $f_0$, $\mathcal N$, $\mathcal N_0$, $\norm{\cdot}_{\HS}$ & energy interval, imaginary part, energy, sum of squared resolvent blocks, its limit, exceptional set, that set at one fixed value of $v_q$, Hilbert--Schmidt norm & \S\ref{sec:pp}, p.~\pageref{sec:pp} & p.~\pageref{d:pp}, first paragraph \\
+$Y$, $y$, $b$, $c$ (Section~\ref*{sec:pp}) & cut-off and variable of the integral, decay rates & \S\ref{sec:pp}, p.~\pageref{sec:pp} & p.~\pageref{d:proj}, display for $P_\lambda$ \\
+$Q$, $F_Q$, $F_0$ & spin-up Fermi projection, its flux operator, $F$ at $\lambda=0$ & \S\ref{sec:index}, p.~\pageref{sec:index} & p.~\pageref{d:index}, first paragraph \\
+$J$ (Section~\ref*{sec:index}) & mobility gap interval of the family & \S\ref{sec:index}, p.~\pageref{sec:index} & p.~\pageref{d:J}, second paragraph \\
+$C=(C_{ij})$, $i$, $j$ & correlation matrix on one side of a cut, its indices & \S\ref{sec:experiment}, p.~\pageref{sec:experiment} & p.~\pageref{d:exp}, first subsection \\
+$\varphi$, $T$ (Section~\ref*{sec:experiment}), $D$ & flux, temperature, distance from the Fermi level or cut-off to the nearest spectrum or mode & \S\ref{sec:experiment}, p.~\pageref{sec:experiment} & p.~\pageref{d:phi}, first subsection \\
+$H(k)$, $k_1$, $k_2$, $\sigma_x$, $\sigma_y$, $\sigma_z$, $M$, $J$, $L$ (Section~\ref*{sec:experiment}) & two-band model, momenta, Pauli matrices, mass, hopping unit, side of the torus & \S\ref{sec:experiment}, p.~\pageref{sec:experiment} & p.~\pageref{d:size}, Sizes \\
+windowed trace, $g$, $s$ (Section~\ref*{sec:experiment}) & trace over a window around one corner, linewidth, root mean square error of an entry & \S\ref{sec:experiment}, p.~\pageref{sec:experiment} & p.~\pageref{d:line}, Sizes \\
+$t$ (Section~\ref*{sec:experiment}) & time in the evolution $e^{-itB}$ & \S\ref{sec:experiment}, p.~\pageref{sec:experiment} & p.~\pageref{d:time}, first subsection \\
+$\xi$, $W$, $y$ (labels of Figure~\ref*{fig:ent}) & eigenvalue of the cut matrix, width of the disorder distribution, position of a cut & \S\ref{sec:experiment}, p.~\pageref{sec:experiment} & p.~\pageref{d:fig}, caption \\
+\end{longtable}
+}
+
+\end{document}
